@@ -3762,10 +3762,38 @@
         "ode",
         "langevin"
       ]
+    },
+    {
+      "id": "arch-041",
+      "track": "arch",
+      "number": 41,
+      "date": "2026-11-29",
+      "week": 6,
+      "title": "第41课｜内存层次与数据移动：HBM、SRAM、PCIe及算术强度的统一成本模型",
+      "abstract": "从分层Roofline推导各级数据移动的性能下界，分析矩阵分块、算子融合、PCIe传输及双缓冲流水线，联系GPU与LLM推理。",
+      "file": "lessons/arch-041.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "roofline",
+        "HBM",
+        "SRAM",
+        "PCIe",
+        "tiling",
+        "fusion",
+        "double-buffering",
+        "arithmetic-intensity"
+      ]
     }
   ],
-  "indexVerifiedOn": "2026-11-28",
+  "indexVerifiedOn": "2026-11-29",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [],
+  "missingLessons": [
+    "algo-041",
+    "opt-041",
+    "ai-041"
+  ],
   "orphanQuizzes": []
 }
