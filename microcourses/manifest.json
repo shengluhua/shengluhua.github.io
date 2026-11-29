@@ -3786,12 +3786,31 @@
         "double-buffering",
         "arithmetic-intensity"
       ]
+    },
+    {
+      "id": "algo-041",
+      "track": "algo",
+      "number": 41,
+      "date": "2026-11-29",
+      "week": 6,
+      "title": "算法与数据结构第41课：SMAWK与全单调矩阵",
+      "abstract": "证明全单调矩阵的列削减与隔行插值，推导线性时间行最小值算法并应用于分段DP。",
+      "file": "lessons/algo-041.md",
+      "minutes": 17,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "smawk",
+        "monge",
+        "total-monotonicity",
+        "dynamic-programming"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-11-29",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "algo-041",
     "opt-041",
     "ai-041"
   ],
