@@ -3828,12 +3828,31 @@
         "Trust Region",
         "KKT"
       ]
+    },
+    {
+      "id": "ai-041",
+      "track": "ai",
+      "number": 41,
+      "date": "2026-11-29",
+      "week": 6,
+      "title": "Flow Matching：连续概率路径、速度场与 ODE",
+      "abstract": "推导连续性方程、条件速度回归、与 Score 的关系，并分析 Rectified Flow、耦合和采样成本。",
+      "file": "lessons/ai-041.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "flow-matching",
+        "rectified-flow",
+        "optimal-transport",
+        "ode",
+        "generative-models"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-11-29",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-041"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
