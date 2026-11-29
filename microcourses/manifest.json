@@ -3806,12 +3806,33 @@
         "total-monotonicity",
         "dynamic-programming"
       ]
+    },
+    {
+      "id": "opt-041",
+      "track": "opt",
+      "number": 41,
+      "date": "2026-11-29",
+      "week": 6,
+      "title": "第41课｜Inexact Newton、Newton-CG 与 Hessian-vector Product",
+      "abstract": "推导非精确 Newton 残差与局部收敛阶，学习矩阵自由 CG、Hessian-vector Product、信赖域截断及负曲率检测。",
+      "file": "lessons/opt-041.md",
+      "minutes": 17,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "数学优化",
+        "Inexact Newton",
+        "Newton-CG",
+        "HVP",
+        "Trust Region",
+        "KKT"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-11-29",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "opt-041",
     "ai-041"
   ],
   "orphanQuizzes": []
