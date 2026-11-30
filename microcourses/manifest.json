@@ -3872,12 +3872,35 @@
         "roofline",
         "memory-ordering"
       ]
+    },
+    {
+      "id": "algo-042",
+      "track": "algo",
+      "number": 42,
+      "date": "2026-11-30",
+      "week": 6,
+      "title": "算法与数据结构第42课：第六周复习——如何为一个新 DP 选择正确的优化",
+      "abstract": "统一分治DP、Knuth、CHT、Li Chao Tree和SMAWK的适用条件、正确性证书与复杂度，练习从状态转移选择算法。",
+      "file": "lessons/algo-042.md",
+      "minutes": 17,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "weekly-review",
+        "dynamic-programming",
+        "monge",
+        "divide-and-conquer",
+        "knuth",
+        "cht",
+        "li-chao-tree",
+        "smawk"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-11-30",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "algo-042",
     "opt-042",
     "ai-042"
   ],
