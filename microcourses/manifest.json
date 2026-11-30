@@ -3849,10 +3849,37 @@
         "ode",
         "generative-models"
       ]
+    },
+    {
+      "id": "arch-042",
+      "track": "arch",
+      "number": 42,
+      "date": "2026-11-30",
+      "week": 6,
+      "title": "第42课｜DRAM/HBM综合复盘：从命令时序到分层数据移动",
+      "abstract": "串联DRAM时序、请求调度、刷新、DDR/HBM接口、地址映射、MLP和分层Roofline，建立可验证的内存瓶颈诊断方法。",
+      "file": "lessons/arch-042.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "DRAM",
+        "HBM",
+        "FR-FCFS",
+        "refresh",
+        "MLP",
+        "roofline",
+        "memory-ordering"
+      ]
     }
   ],
-  "indexVerifiedOn": "2026-11-29",
+  "indexVerifiedOn": "2026-11-30",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [],
+  "missingLessons": [
+    "algo-042",
+    "opt-042",
+    "ai-042"
+  ],
   "orphanQuizzes": []
 }
