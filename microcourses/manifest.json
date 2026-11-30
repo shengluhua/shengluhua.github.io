@@ -3919,12 +3919,33 @@
         "KKT",
         "review"
       ]
+    },
+    {
+      "id": "ai-042",
+      "track": "ai",
+      "number": 42,
+      "date": "2026-11-30",
+      "week": 6,
+      "title": "第六周综合复盘：VAE、Normalizing Flow、Diffusion 与 Flow Matching",
+      "abstract": "统一比较生成模型的似然、条件回归、概率输运及训练和采样成本，使用解析高斯算例和质量—成本实验复盘。",
+      "file": "lessons/ai-042.md",
+      "minutes": 17,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "generative-models",
+        "vae",
+        "normalizing-flow",
+        "diffusion",
+        "score",
+        "flow-matching",
+        "review"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-11-30",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-042"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
