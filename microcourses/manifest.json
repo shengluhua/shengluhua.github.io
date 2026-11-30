@@ -3896,12 +3896,34 @@
         "li-chao-tree",
         "smawk"
       ]
+    },
+    {
+      "id": "opt-042",
+      "track": "opt",
+      "number": 42,
+      "date": "2026-11-30",
+      "week": 6,
+      "title": "第42课：第六周复盘——二阶优化、全局化与矩阵自由求解",
+      "abstract": "统一 Newton、BFGS、L-BFGS、信赖域与 Newton-CG 的误差、全局化和 KKT 条件。",
+      "file": "lessons/opt-042.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "|",
+      "tags": [
+        "Newton",
+        "BFGS",
+        "L-BFGS",
+        "trust-region",
+        "Newton-CG",
+        "KKT",
+        "review"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-11-30",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "opt-042",
     "ai-042"
   ],
   "orphanQuizzes": []
