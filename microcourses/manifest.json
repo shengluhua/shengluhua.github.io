@@ -4008,12 +4008,32 @@
         "smoothness",
         "KKT"
       ]
+    },
+    {
+      "id": "ai-043",
+      "track": "ai",
+      "number": 43,
+      "date": "2026-12-01",
+      "week": 7,
+      "title": "MDP、策略与 Bellman 方程：从即时奖励到长期回报",
+      "abstract": "从 Markov 性、折扣回报与策略出发，推导状态价值和动作价值的 Bellman 期望方程，并联系部分可观测 Agent 与有限预算。",
+      "file": "lessons/ai-043.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "reinforcement-learning",
+        "mdp",
+        "pomdp",
+        "policy",
+        "bellman",
+        "value-function"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-01",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-043"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
