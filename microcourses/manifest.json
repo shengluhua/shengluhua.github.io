@@ -3965,12 +3965,32 @@
         "predication",
         "synchronization"
       ]
+    },
+    {
+      "id": "algo-043",
+      "track": "algo",
+      "number": 43,
+      "date": "2026-12-01",
+      "week": 7,
+      "title": "算法与数据结构第43课：多项式乘法、离散卷积与单位根",
+      "abstract": "从线性卷积和点值表示出发，证明单位根正交性、逆DFT及循环卷积，理解零填充与FFT加速的关系。",
+      "file": "lessons/algo-043.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "polynomial",
+        "convolution",
+        "dft",
+        "roots-of-unity",
+        "fft"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-01",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "algo-043",
     "opt-043",
     "ai-043"
   ],
