@@ -3942,10 +3942,37 @@
         "flow-matching",
         "review"
       ]
+    },
+    {
+      "id": "arch-043",
+      "track": "arch",
+      "number": 43,
+      "date": "2026-12-01",
+      "week": 7,
+      "title": "第43课｜SIMD与SIMT：向量指令、Warp执行和分支发散",
+      "abstract": "从指令组织和掩码执行推导分支发散、概率模型与变长循环的资源利用率，理解任务重组、独立线程调度和Warp同步的边界。",
+      "file": "lessons/arch-043.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "SIMD",
+        "SIMT",
+        "GPU",
+        "warp",
+        "divergence",
+        "predication",
+        "synchronization"
+      ]
     }
   ],
-  "indexVerifiedOn": "2026-11-30",
+  "indexVerifiedOn": "2026-12-01",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [],
+  "missingLessons": [
+    "algo-043",
+    "opt-043",
+    "ai-043"
+  ],
   "orphanQuizzes": []
 }
