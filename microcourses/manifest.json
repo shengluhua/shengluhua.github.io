@@ -4030,10 +4030,36 @@
         "bellman",
         "value-function"
       ]
+    },
+    {
+      "id": "arch-044",
+      "track": "arch",
+      "number": 44,
+      "date": "2026-12-02",
+      "week": 7,
+      "title": "GPU Warp Scheduler与Scoreboard：为什么大量Warp能够隐藏访存延迟？",
+      "abstract": "从常驻Warp、依赖跟踪和调度器发射到TLP/ILP、MLP与寄存器压力。",
+      "file": "lessons/arch-044.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "GPU",
+        "SIMT",
+        "Warp",
+        "Scoreboard",
+        "ILP",
+        "MLP"
+      ]
     }
   ],
-  "indexVerifiedOn": "2026-12-01",
+  "indexVerifiedOn": "2026-12-02",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [],
+  "missingLessons": [
+    "algo-044",
+    "opt-044",
+    "ai-044"
+  ],
   "orphanQuizzes": []
 }
