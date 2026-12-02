@@ -4074,12 +4074,33 @@
         "divide-and-conquer",
         "roots-of-unity"
       ]
+    },
+    {
+      "id": "opt-044",
+      "track": "opt",
+      "number": 44,
+      "date": "2026-12-02",
+      "week": 7,
+      "title": "第44课：SGD 收敛率、递减学习率与噪声地板",
+      "abstract": "从强凸 SGD 的误差递推推导固定步长的噪声邻域、Robbins–Monro 条件与递减步长的 O(1/k) 速率，区分均方和几乎必然收敛。",
+      "file": "lessons/opt-044.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "|",
+      "tags": [
+        "SGD",
+        "stochastic-optimization",
+        "Robbins-Monro",
+        "convergence-rate",
+        "noise-floor",
+        "KKT"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-02",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "opt-044",
     "ai-044"
   ],
   "orphanQuizzes": []
