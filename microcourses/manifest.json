@@ -4052,12 +4052,33 @@
         "ILP",
         "MLP"
       ]
+    },
+    {
+      "id": "algo-044",
+      "track": "algo",
+      "number": 44,
+      "date": "2026-12-02",
+      "week": 7,
+      "title": "算法与数据结构第44课：Cooley–Tukey FFT 与蝶形运算",
+      "abstract": "从DFT奇偶分解推导radix-2蝶形公式，通过递归不变量证明正确性，并分析时间、空间与逆变换边界。",
+      "file": "lessons/algo-044.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "fft",
+        "dft",
+        "cooley-tukey",
+        "butterfly",
+        "divide-and-conquer",
+        "roots-of-unity"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-02",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "algo-044",
     "opt-044",
     "ai-044"
   ],
