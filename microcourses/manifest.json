@@ -4096,12 +4096,32 @@
         "noise-floor",
         "KKT"
       ]
+    },
+    {
+      "id": "ai-044",
+      "track": "ai",
+      "number": 44,
+      "date": "2026-12-02",
+      "week": 7,
+      "title": "Bellman 最优性、压缩映射与不动点",
+      "abstract": "从最优 Bellman 算子推导唯一不动点、贪心策略最优性及残差与策略损失证书，理解同步备份、误差传播和模型已知的边界。",
+      "file": "lessons/ai-044.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "reinforcement-learning",
+        "bellman",
+        "contraction",
+        "fixed-point",
+        "greedy-policy",
+        "planning"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-02",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-044"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
