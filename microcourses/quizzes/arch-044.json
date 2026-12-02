@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "lesson_id": "arch-044",
+  "questions": [
+    {
+      "id": "q1",
+      "level": 1,
+      "type": "single",
+      "points": 15,
+      "prompt": "一个SM有16个常驻Warp，某周期其中15个等待Load返回，剩下1个操作数就绪且目标流水线可接收。单发射调度器该周期可以做什么？",
+      "options": [
+        "必须等待全部16个Warp就绪",
+        "可发射就绪Warp的下一条指令，无需把等待Warp的寄存器保存到显存",
+        "必须先把15个Warp从SM驱逐",
+        "只要Occupancy高就一定可以每周期发射"
+      ],
+      "answer": 1,
+      "hint": "区分常驻、可发射和选中三个状态。",
+      "explanation": "常驻Warp的执行上下文已在片上；调度器可选择符合依赖和资源约束的Warp。其他Warp无需换出。"
+    },
+    {
+      "id": "q2",
+      "level": 2,
+      "type": "numeric",
+      "points": 20,
+      "prompt": "一个单发射调度器有6个常驻Warp，每个Warp反复执行一条依赖链指令。若在周期t发射，则同Warp下一条最早在t+10发射。所有Warp初始就绪，轮转调度，忽略其他限制。求长期稳态每周期发射的Warp指令数（instructions/cycle）。",
+      "answer": 0.6,
+      "tolerance": 0.001,
+      "unit": "instructions/cycle",
+      "hint": "观察每个Warp的最小重复间隔和整组的发射容量。",
+      "explanation": "每10周期每个Warp最多发一次，6个Warp可在前6周期发射，后4周期空闲，长期IPC=6/10=0.6。"
+    },
+    {
+      "id": "q3",
+      "level": 3,
+      "type": "multi",
+      "points": 25,
+      "prompt": "关于GPU延迟隐藏、Scoreboard与ILP，选择所有正确说法。",
+      "options": [
+        "Scoreboard等待意味着所有SM必须停止发射。",
+        "增加独立累加器可能减少同Warp RAW依赖造成的发射空洞。",
+        "高Occupancy但低Eligible Warp数可能来自同步等待或长延迟依赖。",
+        "Long Scoreboard足以证明HBM带宽已经饱和。",
+        "在固定延迟和独立性假设下，增加每Warp在途请求可以提高MLP，但可能消耗更多寄存器。",
+        "只要两个Warp常驻同一SM，其普通共享内存读写就自动建立跨Warp happens-before。"
+      ],
+      "answer": [
+        1,
+        2,
+        4
+      ],
+      "hint": "分别检查局部依赖、存储吞吐、资源成本和同步作用域。",
+      "explanation": "B、C、E正确。等待通常局限于受影响Warp；Long Scoreboard表示依赖等待，不足以证明HBM饱和；常驻位置不是同步关系。"
+    },
+    {
+      "id": "q4",
+      "level": 4,
+      "type": "open",
+      "points": 40,
+      "prompt": "A（12分）：教学SM有4个独立单发射调度器，每个静态绑定3个Warp，所有Warp初始就绪。每Warp只有一条循环依赖链，发射间隔至少8周期。构造稳态时间线并求SM IPC和发射槽利用率。B（10分）：保持Warp数不变，每Warp改为q条独立依赖链，每链间隔至少8周期，允许按程序顺序交错发射，求达到4 instructions/cycle所需最小整数q，并构造一个合法周期调度。C（10分）：另一个内存微基准有24个常驻Warp，每Warp最多4条独立Load在途，每条Load恰好产生4个32B事务，事务平均占用200ns。假设同一批事务同时在途、负载均衡、物理带宽上限80 GB/s。计算在途事务上限和物理带宽上界；若每Warp只能维持1条Load在途，重新计算。D（8分）：设计对照实验区分依赖等待、寄存器压力、HBM饱和与同步等待，至少列出四类指标；说明Scoreboard解除为何不能取代跨Warp生产者—消费者同步。",
+      "hint": "A/B先对每个调度器建模；C把Warp、Load和事务三个单位分开；D区分依赖就绪与内存可见性。",
+      "rubric": [
+        "A 12分：合法8周期时间线4分、IPC 4分、利用率4分。",
+        "B 10分：容量必要条件4分、最小q 3分、可行调度3分。",
+        "C 10分：两个在途容量4分、两个带宽上界4分、假设边界2分。",
+        "D 8分：受控实验与至少四类指标4分、同步语义4分。"
+      ],
+      "model_answer": "A：每调度器周期0/1/2发W0/W1/W2，3至7空闲，周期8重复；每调度器3/8，SM IPC=1.5，利用率37.5%。B：每调度器3q/8≥1，q≥ceil(8/3)=3。按W0链0,W1链0,W2链0,W0链1,W1链1,W2链1,W0链2,W1链2,W2链2循环，链间距9周期，每周期发一条，四个调度器合计4。C：K=24×4×4=384，K×32/200=61.44GB/s，小于80；每Warp一条时K=96，带宽15.36GB/s。仅在事务并发及延迟假设成立时有效。D：控制工作量和地址，改变独立链数、寄存器/Block配置、访问工作集、屏障；观察active/eligible/issued、long/short scoreboard、寄存器与spill、DRAM吞吐/sector及耗时。Scoreboard只约束局部数据依赖，跨Warp通信需合法屏障或对应作用域的原子同步。"
+    }
+  ]
+}
