@@ -4140,12 +4140,32 @@
         "ILP",
         "TLP"
       ]
+    },
+    {
+      "id": "algo-045",
+      "track": "algo",
+      "number": 45,
+      "date": "2026-12-03",
+      "week": 7,
+      "title": "迭代 FFT：位逆序、原地蝶形与逆变换",
+      "abstract": "从递归奇偶分解推导位逆序，建立迭代 FFT 的跨步子序列不变量，解释原地计算、复杂度和逆变换。",
+      "file": "lessons/algo-045.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "fft",
+        "bit-reversal",
+        "butterfly",
+        "in-place",
+        "inverse-dft"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-03",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "algo-045",
     "opt-045",
     "ai-045"
   ],
