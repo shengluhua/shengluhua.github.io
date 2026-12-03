@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "lesson_id": "arch-045",
+  "questions": [
+    {
+      "id": "q1",
+      "level": 1,
+      "type": "single",
+      "points": 15,
+      "prompt": "在本课教学SM中，每Block有256线程、共享内存8 KiB，其他约束同正文。每线程寄存器从33增加到40，其他参数不变。关于理论Occupancy，哪项正确？",
+      "options": [
+        "一定下降，因为每线程逻辑寄存器变多。",
+        "不变，因为每Warp的实际分配量仍处在同一个256寄存器分配区间。",
+        "一定上升，因为ILP必然增加。",
+        "无法驻留任何Block，因为40不是2的幂。"
+      ],
+      "answer": 1,
+      "hint": "先对每Warp的寄存器需求做向上取整，再计算Block容量。",
+      "explanation": "33×32与40×32向上对齐到256的倍数均为1280；8个Warp的Block均需10240个寄存器，寄存器允许6个Block，其他约束允许至少6个，故均为48/64=75%。"
+    },
+    {
+      "id": "q2",
+      "level": 2,
+      "type": "numeric",
+      "points": 20,
+      "prompt": "在本课教学SM中，每Block有192线程、每线程41个寄存器、每Block共享内存12 KiB，Grid足够大。按正文的Warp寄存器分配粒度和完整Block约束，求每SM最多常驻的Warp数量（整数）。",
+      "answer": 30,
+      "tolerance": 0.001,
+      "unit": "Warp",
+      "hint": "分别求Warp数、实际寄存器分配量，以及各资源允许的完整Block数量。",
+      "explanation": "每Block 6 Warp；每Warp分配1536个寄存器，每Block 9216，寄存器允许7个Block；共享内存允许5个，Warp限制10个，Block限制16个，所以常驻5×6=30 Warp。"
+    },
+    {
+      "id": "q3",
+      "level": 3,
+      "type": "multi",
+      "points": 25,
+      "prompt": "一台教学GPU有10个SM。某Kernel的每Block为8 Warp，每SM最多同时驻留4 Block，硬件上限64 Warp/SM。Grid共42个Block。假设所有Block执行时间相同，按整波执行，后一波在前一波全部完成后开始，每波内Block在各SM尽可能均匀分配。选择所有正确陈述。",
+      "options": [
+        "单SM资源允许的理论Occupancy是50%。",
+        "第一波可覆盖40个Block。",
+        "第二波仍能让所有SM拥有4个Block。",
+        "两波等长，按全GPU所有SM和时间平均的实际常驻Warp比例为26.25%。",
+        "即使没有分支发散，最后一波仍可能造成GPU整体资源闲置。",
+        "只要增加每线程寄存器数量，必然消除最后一波的闲置。"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "hint": "把单SM容量与全GPU的Grid波次分开，按SM×时间统计。",
+      "explanation": "单SM理论为32/64=50%；第一波40 Block，第二波2 Block，均匀分到两个SM。两波平均为42×8/(2×10×64)=26.25%。尾波闲置不是分支发散，增加寄存器不能保证解决。"
+    },
+    {
+      "id": "q4",
+      "level": 4,
+      "type": "open",
+      "points": 40,
+      "prompt": "使用正文教学SM：64 Warp、16 Block、65536寄存器、64 KiB共享内存，寄存器按Warp向上对齐到256个，共享内存按256 B向上对齐。4个独立单发射调度器，Warp均匀静态分配，依赖链间隔L=24周期，其他资源理想。比较方案A（128线程/Block、32寄存器/线程、4 KiB共享内存/Block、q=1条独立链/Warp）与方案B（256线程/Block、48寄存器/线程、16 KiB共享内存/Block、q=3）。A（12分）：分别求每Block资源、常驻Block/Warp及Occupancy。B（10分）：推导两方案稳态SM发射上界；若B的q从3增至4但每线程寄存器升至72、共享内存不变，重新计算并解释收益。C（10分）：假设A、B在同一固定工作量下分别需要1200、1000条有效Warp指令/SM，不计其他成本，比较理想发射时间；若B另有无法重叠的spill额外延迟H周期，求严格胜出条件。D（8分）：设计实验区分寄存器限制、依赖等待、spill和访存带宽；解释为何常驻同一SM的Block不应依赖对方必然同时驻留并自旋等待，说明合适的同步方式。",
+      "hint": "先求完整Block容量，再按每个调度器的独立链数计算发射上界；把不可重叠开销单独计入。",
+      "rubric": [
+        "A 12分：实际资源分配4分，Block/Warp计算6分，Occupancy 2分。",
+        "B 10分：A/B发射上界6分，修改B后资源及上界4分。",
+        "C 10分：两方案理想时间6分，严格盈亏不等式4分。",
+        "D 8分：控制变量与至少四项指标4分，跨Block调度进展和正确同步解释4分。"
+      ],
+      "model_answer": "A：方案A每Block 4 Warp，寄存器4096，4 KiB共享；各约束均允许16 Block，64 Warp，100%。B每Block 8 Warp，寄存器12288，16 KiB共享；寄存器允许5、共享内存4、Warp8、Block16，取4，32 Warp，50%。B：A每调度器16 Warp×1链，IPC_SM=4×16/24=8/3；B每调度器8 Warp×3链，IPC_SM=4。修改B后每Warp分配2304，Block需18432，寄存器允许3 Block，共24 Warp、37.5%；每调度器6 Warp×4=24链，仍为4 IPC，因此没有提高此模型的发射上界。C：A理想1200/(8/3)=450周期，B理想1000/4=250周期；B严格胜出需250+H<450，即H<200周期（非负）。这些是指定稳态模型的理想估计而非实际时间保证。D：固定工作量、数据布局、精度，改变block尺寸、unroll与寄存器限制；测量寄存器/线程、理论及实际occupancy、eligible/issued warps、scoreboard stalls、local load/store及DRAM吞吐、kernel时间。普通Grid不保证所有Block同时驻留，驻留Block自旋可占满资源阻止生产者Block启动；用同一stream的分阶段Kernel、事件依赖，或满足合作启动条件的grid.sync；原子及内存顺序仍需正确，不能仅靠高Occupancy。"
+    }
+  ]
+}
