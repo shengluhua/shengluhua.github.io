@@ -4183,12 +4183,31 @@
         "critical-batch",
         "KKT"
       ]
+    },
+    {
+      "id": "ai-045",
+      "track": "ai",
+      "number": 45,
+      "date": "2026-12-03",
+      "week": 7,
+      "title": "Value Iteration 与 Policy Iteration：价值迭代、策略迭代和折中算法",
+      "abstract": "证明策略改进定理，手算 VI 与 PI，统一为 MPI，并比较残差证书与稀疏规划成本。",
+      "file": "lessons/ai-045.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "reinforcement-learning",
+        "dynamic-programming",
+        "value-iteration",
+        "policy-iteration",
+        "modified-policy-iteration"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-03",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-045"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
