@@ -4161,12 +4161,33 @@
         "in-place",
         "inverse-dft"
       ]
+    },
+    {
+      "id": "opt-045",
+      "track": "opt",
+      "number": 45,
+      "date": "2026-12-03",
+      "week": 7,
+      "title": "Mini-batch SGD：梯度方差、有限总体修正与临界批量",
+      "abstract": "推导批量梯度方差、无放回修正、非凸驻点界以及固定预算下的临界批量。",
+      "file": "lessons/opt-045.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "SGD",
+        "mini-batch",
+        "variance",
+        "sampling",
+        "critical-batch",
+        "KKT"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-03",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "opt-045",
     "ai-045"
   ],
   "orphanQuizzes": []
