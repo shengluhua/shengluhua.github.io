@@ -4248,12 +4248,33 @@
         "finite-field",
         "CRT"
       ]
+    },
+    {
+      "id": "opt-046",
+      "track": "opt",
+      "number": 46,
+      "date": "2026-12-04",
+      "week": 7,
+      "title": "SVRG：控制变量、梯度方差缩减与线性收敛",
+      "abstract": "从同索引梯度差推导 SVRG 无偏性、方差界与强凸 epoch 线性收敛，比较计算成本并复习 KKT。",
+      "file": "lessons/opt-046.md",
+      "minutes": 17,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "SVRG",
+        "SGD",
+        "control-variate",
+        "variance-reduction",
+        "strong-convexity",
+        "KKT"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-04",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "opt-046",
     "ai-046"
   ],
   "orphanQuizzes": []
