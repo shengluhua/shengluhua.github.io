@@ -4227,12 +4227,32 @@
         "MMA",
         "Roofline"
       ]
+    },
+    {
+      "id": "algo-046",
+      "track": "algo",
+      "number": 46,
+      "date": "2026-12-04",
+      "week": 7,
+      "title": "NTT：在有限域里精确计算卷积",
+      "abstract": "有限域单位根、模域蝶形、逆变换、精确整数卷积与 CRT。",
+      "file": "lessons/algo-046.md",
+      "minutes": 17,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "true",
+      "tags": [
+        "NTT",
+        "FFT",
+        "convolution",
+        "finite-field",
+        "CRT"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-04",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "algo-046",
     "opt-046",
     "ai-046"
   ],
