@@ -4270,12 +4270,31 @@
         "strong-convexity",
         "KKT"
       ]
+    },
+    {
+      "id": "ai-046",
+      "track": "ai",
+      "number": 46,
+      "date": "2026-12-04",
+      "week": 7,
+      "title": "Monte Carlo 与 TD Learning：从完整模型转向采样",
+      "abstract": "从 Bellman 期望方程推导 MC 与 TD(0)，理解自举、目标偏差、随机逼近、半梯度及终止处理。",
+      "file": "lessons/ai-046.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "RL",
+        "Monte-Carlo",
+        "TD",
+        "bootstrapping",
+        "value-function"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-04",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-046"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
