@@ -4334,12 +4334,33 @@
         "string-matching",
         "counting"
       ]
+    },
+    {
+      "id": "opt-047",
+      "track": "opt",
+      "number": 47,
+      "date": "2026-12-05",
+      "week": 7,
+      "title": "SAGA 与 SARAH：梯度记忆、递归估计和误差控制",
+      "abstract": "理解 SAGA 的梯度表与 Lyapunov 收缩，以及 SARAH 的条件偏差、误差累积恒等式和有限周期驻点保证。",
+      "file": "lessons/opt-047.md",
+      "minutes": 17,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "Mermaid",
+      "tags": [
+        "SGD",
+        "SAGA",
+        "SARAH",
+        "方差缩减",
+        "Lyapunov",
+        "KKT"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-05",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "opt-047",
     "ai-047"
   ],
   "orphanQuizzes": []
