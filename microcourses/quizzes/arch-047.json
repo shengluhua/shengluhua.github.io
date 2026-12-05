@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "lesson_id": "arch-047",
+  "questions": [
+    {
+      "id": "q1",
+      "level": 1,
+      "type": "single",
+      "points": 15,
+      "prompt": "同一个Block内，Warp A写入共享内存数组，Warp B随后需要读取。A执行了__threadfence_block()，B没有执行任何同步或握手。哪项最准确？",
+      "options": [
+        "Fence会等待B抵达相同位置，因此读必然正确。",
+        "Fence会使所有Block同时驻留。",
+        "仅有A的Fence不能建立B已在写入之后读取的保证；需要合法的Block屏障或匹配的发布/获取协议。",
+        "只要A和B同属一个SM，普通读写就自动同步。"
+      ],
+      "answer": 2,
+      "hint": "分开考虑写入的顺序和消费者何时开始。",
+      "explanation": "Fence只提供指定作用域的内存排序，不是集体会合。没有同步关系的普通冲突读写可能构成数据竞争。"
+    },
+    {
+      "id": "q2",
+      "level": 2,
+      "type": "numeric",
+      "points": 20,
+      "prompt": "四个Warp到达同一Block屏障的时刻分别为8、13、21、26周期。教学模型中全部到齐后还需3周期才能释放所有Warp，期间没有其他开销。求四个Warp从到达至释放的等待时间之和（warp-cycles）。",
+      "answer": 48,
+      "tolerance": 0.001,
+      "unit": "warp-cycles",
+      "hint": "先求共同释放时刻，再分别减去各Warp的到达时刻。",
+      "explanation": "释放时刻为26+3=29；总等待为(29-8)+(29-13)+(29-21)+(29-26)=21+16+8+3=48。"
+    },
+    {
+      "id": "q3",
+      "level": 3,
+      "type": "multi",
+      "points": 25,
+      "prompt": "考虑两个不同Block中的线程，X、Y、flag均为初始0的device-scope原子整数。假设线程最终均能运行，无其他写入。另考虑普通payload的消息发布与CUDA同步。选择全部正确陈述。",
+      "options": [
+        "两个线程分别执行X.store(1,relaxed); r0=Y.load(relaxed) 和 Y.store(1,relaxed); r1=X.load(relaxed)，两个读均为0不被relaxed规则禁止。",
+        "将上述store改为release、load改为acquire，便必然禁止两个读均为0。",
+        "若消费者的device-scope acquire load读取生产者对同一flag的device-scope release store，则此前普通payload写入可以通过happens-before与消费者随后读取建立正确顺序。",
+        "将两个不同Block之间的发布和获取都改为block scope，仍必然建立相同的同步关系。",
+        "原子加能够避免计数器的丢失更新，但relaxed原子加本身不构成其他普通数据的发布协议。",
+        "普通Grid内使用正确的device-scope release/acquire即可保证任何跨Block自旋协议终止。"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "hint": "检查acquire实际读到了谁写入的值、作用域是否覆盖双方，以及内存安全和进展是否为同一性质。",
+      "explanation": "relaxed不要求跨地址全序；release/acquire只有满足读自关系及作用域等条件才同步，双零不读到对方release。匹配的device-scope发布建立payload的happens-before。block scope不覆盖其他Block。计数原子性不是发布语义；调度进展需要独立保证。"
+    },
+    {
+      "id": "q4",
+      "level": 4,
+      "type": "open",
+      "points": 40,
+      "prompt": "某GPU直方图Kernel有64个Block，每Block256线程（8个32线程Warp），每线程恰好产生一个对同一bin的增量1。初始计数为0，不溢出。A（12分）：朴素版每线程做一次全局原子加，优化版每Warp归约后由一个lane做全局原子加，再优化版每Block局部归约后由一个线程做全局原子加。计算三者全局原子请求数及最终计数，证明批量聚合保持整数加法结果。B（10分）：教学模型中该bin的全局原子服务率为1次/8周期，三种方案的局部处理成本分别为0、5000、12000周期，已包含所有归约与同步开销，且与全局原子服务严格串行。求三者时间及最快方案；写出Block聚合相对Warp聚合的局部额外成本盈亏条件。C（10分）：各Block还写入独立普通payload，最后主机或后续Kernel需读取全部payload。给出安全的同一stream分阶段方案，并解释为何将全局计数器改为relaxed原子操作不能单独发布payload；若改用每Block一个device-scope ready flag，给出release/acquire协议及其适用范围。D（8分）：解释普通Grid消费者自旋可能死锁的资源条件，给出避免方案，并设计微基准区分原子争用、屏障负载不均、额外局部流量和全局访存瓶颈。",
+      "hint": "先区分请求次数与累加值；再计算同一地址的服务时间。发布协议要检查读自关系、作用域与进展。",
+      "rubric": [
+        "A（12分）：三种请求数6分，最终计数及守恒证明6分。",
+        "B（10分）：三个时间和最快方案6分，严格盈亏不等式4分。",
+        "C（10分）：同stream分阶段及主机等待4分，relaxed不足2分，合法flag发布与作用域4分。",
+        "D（8分）：资源循环等待及避免方法4分，控制变量和至少四类指标4分。"
+      ],
+      "model_answer": "A：N=64×256=16384；朴素16384次，Warp聚合64×8=512次（每次+32），Block聚合64次（每次+256）。三者最终均16384；任务集合被不重不漏地划分，整数加法结合交换且无溢出。B：T0=16384×8=131072周期，TW=5000+512×8=9096周期，TB=12000+64×8=12512周期，Warp最快。Block相对Warp的局部额外成本必须严格小于(512−64)×8=3584周期；实际7000不满足。C：在同一stream中先完成producer kernel，再启动consumer kernel；主机读取前等待相应事件或stream完成，必要时完成D2H。relaxed只保证计数器原子性，未单独建立payload的happens-before。每Block写完payload（如多线程参与须先正确Block同步），由代表线程对专属flag执行device-scope release store；消费者device-scope acquire读到该次发布后才读对应payload，避免复用期间数据竞争；CPU需要适合的system scope与内存支持或运行时同步。D：若消费者占满驻留资源、生产者未调度，正确原子语义仍无法保证进展；优先拆Kernel、使用事件或合法合作式Grid同步。固定任务量，扫bin分布、Block大小、归约策略与到达偏斜，观察原子请求及吞吐、Barrier stall、共享内存流量/冲突、HBM流量、运行时间。"
+    }
+  ]
+}
