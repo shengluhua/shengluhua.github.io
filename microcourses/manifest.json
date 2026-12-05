@@ -4356,12 +4356,32 @@
         "Lyapunov",
         "KKT"
       ]
+    },
+    {
+      "id": "ai-047",
+      "track": "ai",
+      "number": 47,
+      "date": "2026-12-05",
+      "week": 7,
+      "title": "SARSA 与 Q-Learning：On-policy、Off-policy 与探索风险",
+      "abstract": "从动作价值的 Bellman 方程推导 SARSA、Q-Learning、Expected SARSA，理解探索风险、收敛条件、最大化偏差和 Double Q。",
+      "file": "lessons/ai-047.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "RL",
+        "SARSA",
+        "Q-Learning",
+        "Expected-SARSA",
+        "off-policy",
+        "Double-Q"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-05",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-047"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
