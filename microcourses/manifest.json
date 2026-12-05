@@ -4291,10 +4291,36 @@
         "bootstrapping",
         "value-function"
       ]
+    },
+    {
+      "id": "arch-047",
+      "track": "arch",
+      "number": 47,
+      "date": "2026-12-05",
+      "week": 7,
+      "title": "GPU同步、原子操作与Warp/Block内存作用域",
+      "abstract": "区分同步会合、内存排序、原子性和调度进展，推导屏障等待及原子聚合成本。",
+      "file": "lessons/arch-047.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "GPU",
+        "CUDA",
+        "synchronization",
+        "atomics",
+        "memory-model",
+        "TSO"
+      ]
     }
   ],
-  "indexVerifiedOn": "2026-12-04",
+  "indexVerifiedOn": "2026-12-05",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [],
+  "missingLessons": [
+    "algo-047",
+    "opt-047",
+    "ai-047"
+  ],
   "orphanQuizzes": []
 }
