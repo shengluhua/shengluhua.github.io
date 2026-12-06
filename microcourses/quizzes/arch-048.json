@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "lesson_id": "arch-048",
+  "questions": [
+    {
+      "id": "q1",
+      "level": 1,
+      "type": "single",
+      "points": 15,
+      "prompt": "完整32-lane Warp中，每个lane有一个不同的寄存器值。所有lane合法调用 __shfl_sync(0xffffffffu, v, 0)。哪项正确？",
+      "options": [
+        "每个lane读到自己的v。",
+        "每个lane获得lane 0的v，但这不为此前普通共享内存写入提供内存排序。",
+        "该操作将所有v求和并写回HBM。",
+        "它等价于整个Block执行__syncthreads()。"
+      ],
+      "answer": 1,
+      "hint": "区分寄存器数据交换与内存屏障。",
+      "explanation": "直接Shuffle从指定源lane取值。所有参与者取得lane 0的值；它不提供一般内存屏障。"
+    },
+    {
+      "id": "q2",
+      "level": 2,
+      "type": "numeric",
+      "points": 20,
+      "prompt": "8-lane教学Warp初始值为[3,1,4,1,5,9,2,6]。做inclusive scan，每轮从上一轮快照读取，依次执行offset=1和offset=2；仅lane>=offset的线程做加法。第二轮完成后lane 6的寄存器值是多少？（尚未执行offset=4。）",
+      "answer": 17,
+      "tolerance": 0.001,
+      "unit": "",
+      "hint": "第二轮必须读取第一轮的快照，而不是边更新边读取。",
+      "explanation": "第一轮为[3,4,5,5,6,14,11,8]；第二轮lane 6=11+6=17。"
+    },
+    {
+      "id": "q3",
+      "level": 3,
+      "type": "multi",
+      "points": 25,
+      "prompt": "考虑完整Warp、稀疏参与掩码和任意结合但不一定交换的二元运算。选择所有正确说法。",
+      "options": [
+        "对稀疏参与mask，__shfl_down_sync(mask,v,1)会自动跳过不参与的lane并找到下一个参与者。",
+        "对32个输入，平衡二叉归约至少需要5层二元依赖，且仅求一个结果可用31次二元运算完成。",
+        "对32个输入，逐轮offset=1,2,4,8,16的inclusive scan在仅统计实际执行的标量加法时需要129次加法。",
+        "只要运算满足结合律，任意重排输入顺序都保持结果不变。",
+        "合法的Warp shuffle或ballot本身不能替代跨Warp共享内存生产者—消费者所需的同步。",
+        "浮点求和采用树形归约时，结果必然与逐元素串行累加逐位相同。"
+      ],
+      "answer": [
+        1,
+        2,
+        4
+      ],
+      "hint": "分别检查物理lane编号、加法次数、结合律与交换律，以及同步作用域。",
+      "explanation": "mask不压缩物理lane；32输入的二元树深度5、31次运算；scan加法为31+30+28+24+16=129；结合律不等于交换律，浮点加法不严格结合；shuffle和ballot不提供一般内存排序。"
+    },
+    {
+      "id": "q4",
+      "level": 4,
+      "type": "open",
+      "points": 40,
+      "prompt": "稳定过滤（stream compaction）：N=1024个32-bit元素，8个Block各处理连续128个元素，Warp宽32。谓词可从元素直接计算，无需存储flag，计数不溢出。各Block保留元素数依次为[17,0,128,5,32,64,1,19]。\nA（12分）：设计局部exclusive scan→Block计数→全局exclusive scan→scatter算法，求各Block输出基址及总保留数。Block 3保留的局部下标为[1,4,9,12,127]，求下标9的全局输出位置（所有下标从0开始）。证明无冲突且稳定。\nB（10分）：对128元素的局部scan，推导Hillis–Steele的实际标量加法数、轮数，以及Blelloch exclusive scan的加法数和轮数。说明为什么更少Work不保证Warp级实现更快。\nC（10分）：三阶段教学流量模型：计数阶段读取所有输入一次并写每Block一个4B计数；扫描阶段读取全部计数并写每Block一个4B基址；scatter阶段再次读取全部输入，每Block只读取一次基址，写所有保留元素。假定这些字节均实际经过HBM，无其他流量，求总字节。对比逐保留元素执行一次全局atomicAdd分配输出位置的方案：讨论请求数与稳定性，不要求计算其流量。\nD（8分）：说明跨Warp局部scan如何用共享内存和合法Block屏障；三个Kernel如何安全排序；为何普通Grid内自旋等待前一Block不保证进展，以及shuffle的sync后缀为何不能替代内存屏障。",
+      "hint": "输出位置=此前Block保留数+当前Block内此前保留数；Work按每轮实际加法计数，流量按阶段逐项记账。",
+      "rubric": [
+        "A（12）：基址4分、总数与指定位置3分、无冲突和稳定性证明5分。",
+        "B（10）：两种算法的加法数和轮数各4分，硬件性能边界2分。",
+        "C（10）：分阶段流量及合计6分，原子请求数与稳定性4分。",
+        "D（8）：跨Warp屏障、Kernel顺序、进展反例、shuffle非内存屏障各2分。"
+      ],
+      "model_answer": "A：基址[0,17,17,145,150,182,246,247]，总数266，Block3局部下标9的局部exclusive rank为2，输出147。对保留元素i<j，全局前缀计数之差至少为1，故唯一且按输入顺序递增；覆盖0到265。\nB：Hillis–Steele共7轮，实际加法数=sum(128-2^d,d=0..6)=896-127=769；Blelloch上扫、下扫各7轮，各127次加法，总254次、14轮（另有根清零与赋值，不计加法）。Warp内指令按组发射，额外轮次、同步、共享内存、Bank冲突可能抵消Work优势。\nC：阶段1=4096+32=4128B，阶段2=32+32=64B，阶段3=4096+32+1064=5192B，合计9384B。逐保留元素atomicAdd需266次，虽可给不同线程唯一位置，但跨线程原子仲裁顺序不保证原始索引顺序。\nD：各Warp写唯一的局部总和；所有Block线程执行屏障后读取；第一个Warp计算偏移，再经全Block屏障发布。三个Kernel在同一Stream顺序执行或用Event建立依赖。普通Grid不保证前序Block驻留，后续Block可占满资源并自旋。shuffle只交换寄存器值并满足参与约束，不保证普通共享内存顺序。"
+    }
+  ]
+}
