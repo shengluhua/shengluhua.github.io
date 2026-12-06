@@ -4446,12 +4446,32 @@
         "AMSGrad",
         "KKT"
       ]
+    },
+    {
+      "id": "ai-048",
+      "track": "ai",
+      "number": 48,
+      "date": "2026-12-06",
+      "week": 7,
+      "title": "多步回报、TD(λ) 与信用分配",
+      "abstract": "从 n-step return 推导有限轨迹 λ-return、TD 残差加权和、资格迹与 GAE，理解偏差方差折中及真实终止和采样截断。",
+      "file": "lessons/ai-048.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "RL",
+        "n-step",
+        "TD-lambda",
+        "eligibility-trace",
+        "GAE",
+        "credit-assignment"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-06",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-048"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
