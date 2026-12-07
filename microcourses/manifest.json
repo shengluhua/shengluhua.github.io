@@ -4468,10 +4468,38 @@
         "GAE",
         "credit-assignment"
       ]
+    },
+    {
+      "id": "arch-049",
+      "track": "arch",
+      "number": 49,
+      "date": "2026-12-07",
+      "week": 7,
+      "title": "SIMD/SIMT/GPU综合复盘：从Warp发散到调度、资源、同步与Collective",
+      "abstract": "复盘第43—48课，用分层性能模型联合分析分支发散、依赖隐藏、驻留资源、执行流水线、同步与Collective，并构造计算与数据移动之间的优化反例。",
+      "file": "lessons/arch-049.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "GPU",
+        "SIMT",
+        "occupancy",
+        "scoreboard",
+        "pipeline",
+        "memory-model",
+        "collective",
+        "review"
+      ]
     }
   ],
-  "indexVerifiedOn": "2026-12-06",
+  "indexVerifiedOn": "2026-12-07",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [],
+  "missingLessons": [
+    "algo-049",
+    "opt-049",
+    "ai-049"
+  ],
   "orphanQuizzes": []
 }
