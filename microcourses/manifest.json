@@ -4492,12 +4492,33 @@
         "collective",
         "review"
       ]
+    },
+    {
+      "id": "algo-049",
+      "track": "algo",
+      "number": 49,
+      "date": "2026-12-07",
+      "week": 7,
+      "title": "FFT、NTT 与代数分治综合复习",
+      "abstract": "复习 DFT 正交性、FFT 蝶形、NTT/CRT、相关与计数卷积、牛顿倍增和复杂度。",
+      "file": "lessons/algo-049.md",
+      "minutes": 17,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "true",
+      "tags": [
+        "FFT",
+        "NTT",
+        "convolution",
+        "CRT",
+        "Newton-iteration",
+        "review"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-07",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "algo-049",
     "opt-049",
     "ai-049"
   ],
