@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "lesson_id": "arch-049",
+  "questions": [
+    {
+      "id": "q1",
+      "level": 1,
+      "type": "single",
+      "points": 15,
+      "prompt": "Lv1｜性能诊断（预计2分钟）。某Kernel的理论与实测Occupancy均接近100%，发射槽利用率却只有25%，Eligible Warp很少，Long Scoreboard较高，HBM带宽仅为峰值的20%。哪项是最合理的下一步？",
+      "options": [
+        "立即增加HBM峰值带宽，因为Long Scoreboard证明HBM饱和。",
+        "检查依赖访存、缓存命中、在途请求和ILP/MLP；高常驻量不代表下一条指令就绪。",
+        "强制进一步减少寄存器，必然可以使Occupancy超过100%。",
+        "直接删除全部同步指令，因为发射槽低说明所有同步都没有用。"
+      ],
+      "answer": 1,
+      "hint": "区分资源驻留、操作数就绪和实际带宽。",
+      "explanation": "高Occupancy并不能保证Eligible Warp充足；Long Scoreboard反映相关访存依赖等待，不足以证明HBM饱和。应首先定位依赖链及访存并行度。"
+    },
+    {
+      "id": "q2",
+      "level": 2,
+      "type": "numeric",
+      "points": 20,
+      "prompt": "Lv2｜调度分区不均衡（预计4分钟）。教学SM有4个独立单发射调度器，静态绑定Warp数依次为8、4、2、2。每Warp有2条独立依赖链，每链最小发射间隔8周期，允许按链轮转，忽略其他限制。求稳态SM总Warp IPC（指令/周期）。",
+      "answer": 3,
+      "tolerance": 0.001,
+      "unit": "instructions/cycle",
+      "hint": "不要先把所有独立链合并；分别计算各调度器的上界。",
+      "explanation": "四个调度器分别有16、8、4、4条链，单调度器IPC=min(1,链数/8)，得到1、1、0.5、0.5，总计3。"
+    },
+    {
+      "id": "q3",
+      "level": 3,
+      "type": "multi",
+      "points": 25,
+      "prompt": "Lv3｜性能与内存模型边界（预计5分钟）。考虑合法CUDA原子变量、同一设备内不同Block及普通非合作式Grid。选择所有正确陈述。",
+      "options": [
+        "只要两个方案的全局原子请求数相同，它们的执行时间就必然相同。",
+        "同一GPU不同Block间，若消费者的device-scope acquire读到生产者对同一flag的device-scope release发布值，且没有其他冲突访问，则此前普通payload写入可以与后续读取建立happens-before。",
+        "使用相同的正确release/acquire协议，即使生产者未获得驻留资源，也一定能保证消费者自旋结束。",
+        "一个合法参与的Warp Shuffle可以交换寄存器值，但不能自动为普通共享内存访问建立所需的内存屏障。",
+        "在双向Store Buffering测试中，两个acquire都读到对方原子变量的初始值时，release/acquire本身并不排除双零结果。",
+        "分支任务重排只要降低Warp指令数，就必然降低端到端时间，不必检查访存流量。"
+      ],
+      "answer": [
+        1,
+        3,
+        4
+      ],
+      "hint": "检查原子地址热点、读自关系、参与范围、执行进展及跨层成本。",
+      "explanation": "B有匹配的发布获取及覆盖双方的作用域；D区分寄存器collective和内存排序；E两个读均未获取对方发布。A忽略热点和硬件资源，C混淆安全与进展，F忽略数据移动和重排开销。"
+    },
+    {
+      "id": "q4",
+      "level": 4,
+      "type": "open",
+      "points": 40,
+      "prompt": "Lv4｜融合与分组的跨层优化（预计12分钟）。教学SM有64 Warp、16 Block、2048线程、65536个32-bit寄存器、64 KiB共享内存；Warp宽32，寄存器按每Warp 256个向上对齐，共享内存按256B对齐；4个独立单发射调度器均匀分配Warp，依赖链间隔20周期，HBM有效物理带宽64 B/cycle。A与B均为256线程/Block，Grid足够大。A：32寄存器/线程、8 KiB共享内存/Block、每Warp 1条独立链、每SM固定工作量640条Warp指令、HBM物理流量4096B。B：65寄存器/线程、16 KiB共享内存/Block、每Warp 4条独立链、相同有效工作量400条Warp指令、HBM物理流量8192B。忽略启动、排空、其他瓶颈，Kernel内部各资源理想重叠。A（12分）：求两方案每Block寄存器分配、驻留Block/Warp、Occupancy及依赖限制下SM IPC。B（10分）：求发射与HBM时间下界及综合下界；B另有串行任务重组成本H，求理想模型中严格胜出条件。C（10分）：若H=80周期，B通过数据压紧使HBM流量降至4096B，但增加另一个串行成本h≥0，求优化后严格胜出条件；解释为什么降低下界不是实测加速保证。D（8分）：给出区分发散、依赖等待、HBM和Spill的对照实验；若B的重组由多个Block生成任务队列，说明如何保证发布及执行进展，避免普通Grid内的跨Block无限自旋。",
+      "hint": "先按完整Block及分配粒度算资源，再逐调度器求IPC；严格串行的额外成本不要放入max中。",
+      "rubric": [
+        "A（12分）：正确计算寄存器分配、驻留Block/Warp、Occupancy及每方案IPC。",
+        "B（10分）：分别计算发射、HBM、综合时间下界及严格盈亏阈值。",
+        "C（10分）：重新计算流量下降后的下界和h阈值，区分理想模型与实测。",
+        "D（8分）：有控制变量和对应指标；说明合法同步、发布与调度进展条件。"
+      ],
+      "model_answer": "A：每Block 8 Warp。A每Warp 1024寄存器，Block 8192，8 Block、64 Warp、100% Occupancy；每调度器16 Warp×1条链，IPC合计4×16/20=3.2。B每Warp ceil(2080/256)×256=2304，Block 18432，寄存器限制3 Block（共享内存允许4），24 Warp、37.5%；每调度器6 Warp×4=24条链，合计IPC=4。B：A发射640/3.2=200周期，HBM4096/64=64，综合200；B发射400/4=100，HBM8192/64=128，综合128；严格获益需128+H<200，即H<72。C：B压紧后综合max(100,64)=100，计入80+h得180+h；严格获益h<20。真实依赖、排队、执行管线、寄存器溢出、重叠和频率变化均可能影响性能，两个下界之比不是实测保证。D：固定工作量和精度，分别改变任务排列、独立链数、数据布局、寄存器限制，观测SASS与活跃lane、Eligible/Issued及Scoreboard、HBM物理字节/带宽、Local Memory和Spill、运行时间。优先拆为生产和消费Kernel并在同一Stream或Event依赖下执行；若同一Kernel内使用匹配device-scope release/acquire，必须确保读到相应发布，并另行保证生产者进展（例如合法合作式启动或不阻塞的任务调度），不能仅靠原子标志假设普通Grid所有Block同时驻留。"
+    }
+  ]
+}
