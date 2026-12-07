@@ -4537,12 +4537,34 @@
         "Adam",
         "KKT"
       ]
+    },
+    {
+      "id": "ai-049",
+      "track": "ai",
+      "number": 49,
+      "date": "2026-12-07",
+      "week": 7,
+      "title": "第七周综合复盘：从 Bellman 不动点到 GAE 的统一强化学习框架",
+      "abstract": "统一 MDP、Bellman 算子、规划、价值预测、控制、多步 TD 与 GAE，并用完整数值算例复盘强化学习基础。",
+      "file": "lessons/ai-049.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "RL",
+        "MDP",
+        "Bellman",
+        "planning",
+        "TD",
+        "SARSA",
+        "Q-learning",
+        "GAE"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-07",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-049"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
