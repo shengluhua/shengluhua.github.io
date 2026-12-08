@@ -4627,12 +4627,32 @@
         "Hessian",
         "KKT"
       ]
+    },
+    {
+      "id": "ai-050",
+      "track": "ai",
+      "number": 50,
+      "date": "2026-12-08",
+      "week": 8,
+      "title": "Policy Gradient Theorem：从轨迹概率推导策略梯度",
+      "abstract": "从轨迹概率、似然比和因果消项推导策略梯度，再用 Bellman 微分解释占用测度、基线及离散 Agent 训练实现。",
+      "file": "lessons/ai-050.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "RL",
+        "policy-gradient",
+        "REINFORCE",
+        "likelihood-ratio",
+        "occupancy",
+        "baseline"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-08",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-050"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
