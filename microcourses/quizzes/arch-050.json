@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "lesson_id": "arch-050",
+  "questions": [
+    {
+      "id": "q1",
+      "level": 1,
+      "type": "single",
+      "points": 15,
+      "prompt": "完整32-lane Warp各读取一个不同FP32元素，基址32B对齐。方案A按lane编号读取连续32个元素，方案B按31-lane编号逆序读取同一批元素。仅比较单条load触及的32B sector数，哪项正确？",
+      "options": [
+        "B需要32个sector，因为地址递减。",
+        "A和B均需要4个sector，因为地址集合相同。",
+        "B需要8个sector，因为读取顺序逆转。",
+        "只有lane 0的地址决定事务数量。"
+      ],
+      "answer": 1,
+      "hint": "比较两种方案触及的字节集合，而不是lane访问的排列。",
+      "explanation": "两种映射均覆盖同一连续128B对齐区间，恰好4个sector；合并取决于同一条指令的地址集合。"
+    },
+    {
+      "id": "q2",
+      "level": 2,
+      "type": "numeric",
+      "points": 20,
+      "prompt": "完整32-lane Warp执行一条8B自然对齐的load，lane i地址为A+16+24i，A按32B对齐。采用32B sector模型，不考虑缓存。求该指令请求的sector字节数（B）。",
+      "answer": 768,
+      "tolerance": 0,
+      "unit": "B",
+      "hint": "先判断每个8B区间是否跨sector，再统计不同sector编号。",
+      "explanation": "各地址为8的倍数，因此8B不会跨32B边界；相邻地址差24B，sector编号相邻增量至多1，首编号0、末编号23，全部24个sector均覆盖。请求字节数24×32=768B。"
+    },
+    {
+      "id": "q3",
+      "level": 3,
+      "type": "multi",
+      "points": 25,
+      "prompt": "A按32B对齐。两个完整Warp分别读取A+4到A+128、A+132到A+256的连续FP32元素（地址为各元素起始地址）。每Warp一条load。仅考虑读；假定L1全miss，L2初始为空，两个请求依次处理且sector不驱逐、不预取、每个L2 miss只从HBM读32B。选择所有正确说法。",
+      "options": [
+        "两个Warp各请求5个sector。",
+        "两条指令合计请求10个sector，即320B。",
+        "理想模型下HBM只需读取9个不同sector，即288B。",
+        "因为两Warp共享一个sector，所以两者存在普通内存数据竞争。",
+        "L2命中可以减少HBM流量，但不必然减少L1侧已经发生的sector请求数。",
+        "任何实际GPU都必然恰好产生288B的DRAM读流量。"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "hint": "先为每条指令列出sector集合，再求两个集合的并集；区分请求与miss。",
+      "explanation": "第一个访问sector 0..4，第二个访问4..8；总请求10，唯一sector 9。共同读取不构成数据竞争。真实设备的填充、预取、物理粒度与其他流量可能不同。"
+    },
+    {
+      "id": "q4",
+      "level": 4,
+      "type": "open",
+      "points": 40,
+      "prompt": "N=2^20条记录，每条16B，由4个FP32字段a,b,c,d组成，无填充。每轮每条记录仅读a和c，32个线程处理连续32条记录，数组均32B对齐，所有Warp满员。A为AoS，每Warp两条独立4B load；B为SoA，a和c分别存放在连续数组，也用两条4B load。A（12分）：分别求每Warp每条指令sector数、两条指令合计请求字节数、唯一有效字节比例。B（10分）：假设每轮L1全miss、L2初始为空且同轮不驱逐，HBM仅按32B sector填充，求每轮两方案HBM读取字节数，解释为何请求流量的减少倍数不同于HBM流量的减少倍数。C（10分）：一次性AoS→SoA打包严格先于所有轮次，读取16N B并写出8N B；各轮之间无缓存复用，所有读写共享固定HBM带宽1 TB/s，所有阶段均精确带宽受限且其他成本忽略。求打包后严格更快的最小整数轮数K、K=8时两方案时间及加速比。D（8分）：设计微基准区分sector浪费、L2复用、LSU/MLP不足，并解释跨Stream打包与消费如何保证正确性及为何改变layout不自动建立内存顺序。",
+      "hint": "对每条指令单独求集合；再对同轮两字段的sector求并集。打包成本只支付一次。",
+      "rubric": [
+        "A（12分）：两个布局各自sector数、请求字节数与有效比例，口径正确。",
+        "B（10分）：同轮去重的HBM流量、缓存假设及两个减少倍数。",
+        "C（10分）：建立字节成本不等式、最小整数K、K=8的时间及加速比。",
+        "D（8分）：可控制的微基准和指标、事件或同Stream的正确依赖及排序语义。"
+      ],
+      "model_answer": "A：AoS的a,c各触及16个sector，每条512B、共1024B，有效数据256B，比例25%；SoA各4个sector，每条128B、共256B，比例100%。B：AoS两字段位于相同16个sector，L2复用后每Warp仅512B，整轮16N B；SoA两数组不重叠，每Warp256B，整轮8N B。请求字节下降4倍，HBM读取下降2倍。C：A总16NK，B总24N+8NK；B严格更快当K>3，最小4。K=8，A=128N B=134217728B，时间0.134217728ms；B=88N B=92274688B，时间0.092274688ms；比值128/88=16/11≈1.4545。D：固定工作量、地址映射、频率，分别改变stride/layout、缓存冷暖与独立访问数量；记录SASS、L1 sectors/request、L2命中和请求、DRAM读写字节、eligible/scoreboard、运行时间。同一Stream顺序执行，或在打包Stream记录完成event、消费Stream等待event，保证无冲突与生命周期。布局和合并仅影响性能，不提供跨线程或跨Stream内存同步；TSO中退休也不等于全局可见。"
+    }
+  ]
+}
