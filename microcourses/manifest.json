@@ -4649,10 +4649,38 @@
         "occupancy",
         "baseline"
       ]
+    },
+    {
+      "id": "arch-051",
+      "track": "arch",
+      "number": 51,
+      "date": "2026-12-09",
+      "week": 8,
+      "title": "Shared Memory Bank Conflict：从地址映射到矩阵转置、Padding与Swizzle",
+      "abstract": "通过不同字地址的Bank集合与最大负载推导冲突度，证明gcd规律，结合矩阵转置、Padding、XOR Swizzle和Occupancy优化。",
+      "file": "lessons/arch-051.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "GPU",
+        "CUDA",
+        "shared-memory",
+        "bank-conflict",
+        "transpose",
+        "padding",
+        "swizzle",
+        "occupancy"
+      ]
     }
   ],
-  "indexVerifiedOn": "2026-12-08",
+  "indexVerifiedOn": "2026-12-09",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [],
+  "missingLessons": [
+    "algo-051",
+    "opt-051",
+    "ai-051"
+  ],
   "orphanQuizzes": []
 }
