@@ -4716,12 +4716,32 @@
         "KKT",
         "projection"
       ]
+    },
+    {
+      "id": "ai-051",
+      "track": "ai",
+      "number": 51,
+      "date": "2026-12-09",
+      "week": 8,
+      "title": "REINFORCE 与 Baseline：从控制变量到组内相对奖励",
+      "abstract": "推导 REINFORCE 基线无偏性与最小方差基线，分析组均值的有限样本偏差、leave-one-out、随机归一化及 LLM Agent 实现。",
+      "file": "lessons/ai-051.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "RL",
+        "REINFORCE",
+        "baseline",
+        "variance-reduction",
+        "RLOO",
+        "GRPO"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-09",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-051"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
