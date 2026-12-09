@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "lesson_id": "arch-051",
+  "questions": [
+    {
+      "id": "q1",
+      "level": 1,
+      "type": "single",
+      "points": 15,
+      "prompt": "完整32-lane Warp执行一次32-bit Shared Memory读。方案A的所有lane读取同一个字；方案B读取32个不同的字，字地址依次为0,32,64,...,992。两种方案都只涉及Bank 0。在32-bank单字服务教学模型中，哪项正确？",
+      "options": [
+        "两者均需32轮服务，因为都访问Bank 0。",
+        "A需1轮，B需32轮，因为同字读取可广播而不同字需分开服务。",
+        "两者均需1轮，因为都只涉及一个Bank。",
+        "A需32轮，B需1轮，因为B的地址不同。"
+      ],
+      "answer": 1,
+      "hint": "统计每个Bank需要返回的不同字，而不是统计线程数量。",
+      "explanation": "A的Bank 0仅有一个不同字，可广播；B的Bank 0有32个不同字，需32轮。"
+    },
+    {
+      "id": "q2",
+      "level": 2,
+      "type": "numeric",
+      "points": 20,
+      "prompt": "完整32-lane Warp读取32-bit字，字地址以32-bank对齐基址为原点：lane 0–15读取w=4i（i为lane编号）；lane 16–23读取w=64+8(i−16)；lane 24–31均读取w=0。每Bank每轮返回一个不同字，同字可广播，Bank之间并行。求服务完该指令至少需要多少轮。",
+      "answer": 4,
+      "tolerance": 0,
+      "unit": "轮",
+      "hint": "按bank=w mod 32分组，再对每组的字地址去重。",
+      "explanation": "Bank 0的不同字为0、32、64、96，最后8个lane重复读取0，不增加负载。Bank 8、16、24也各有4个不同字，其他Bank不超过2，因此4轮。"
+    },
+    {
+      "id": "q3",
+      "level": 3,
+      "type": "multi",
+      "points": 25,
+      "prompt": "考虑32-bank、4B字的Shared Memory教学模型，以及实际CUDA访存和同步。选择所有正确陈述。",
+      "options": [
+        "32个lane按不同字地址、固定正整数步长12读取32-bit数据时，冲突度为4。",
+        "32×34的FP32物理布局可以同时使完整Warp的行访问与列访问都无冲突。",
+        "若每lane读取8B，理想无冲突指令也可能需要至少两个128B服务单元；不能仅凭两个wavefront判定存在Bank Conflict。",
+        "多个lane普通写入同一个字，可以借助读广播语义保证所有写入都正确累加。",
+        "Padding降低Bank Conflict后，仍可能因共享内存分配粒度而降低Occupancy。",
+        "Shared Memory地址不冲突意味着跨Warp读写自动满足happens-before。"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "hint": "分别检查模运算、访问宽度、资源分配以及内存同步。",
+      "explanation": "gcd(12,32)=4；gcd(34,32)=2，列访问仍有2路冲突。256B总数据至少需要两个128B服务单元；同址写不等于归约；Padding可能减少驻留资源；无Bank冲突不等于同步。"
+    },
+    {
+      "id": "q4",
+      "level": 4,
+      "type": "open",
+      "points": 40,
+      "prompt": "设计32×32 FP32矩阵转置的Shared Memory布局，比较A: tile[32][32]；B: tile[32][33]；C: tile[32][32]，逻辑(r,c)存于物理(r,c XOR r)。行/列均由满32-lane Warp访问32个不同字。教学SM：32 KiB共享内存，分配粒度256B，64 Warp、2048线程、16 Block上限；每Block 128线程、每线程32寄存器，寄存器总数65536，忽略寄存器碎片；4个静态均匀分配的单发射调度器，每Warp一条独立链，依赖间隔8周期。固定工作量每SM有128次Shared行写和128次列读，A/B共1120条Warp指令（含共享访存）；C另有X条地址计算指令，先取X=96。每周期可处理1个Shared服务轮，HBM流量4096B、带宽32B/cycle；各资源理想重叠，按max比较下界，忽略其他成本。A（12分）：证明三种布局行列Bank映射与冲突度，并说明C可逆。B（10分）：计算共享内存实际分配、常驻Block/Warp和理想IPC。C（10分）：计算三种综合时间下界，推导C严格优于B的X阈值；指出下界并非实际加速保证。D（8分）：给出合法跨Warp同步与边界处理，设计区分Bank冲突、地址计算和Occupancy变化的微基准。",
+      "hint": "先逐布局求每行/列服务轮数，再计算完整Block容量，最后比较各资源时间下界；XOR映射按固定行或固定列分析。",
+      "rubric": [
+        "A 12分：A/B/C行列Bank公式、冲突度及XOR可逆证明。",
+        "B 10分：共享内存对齐、完整Block约束、Warp数和IPC。",
+        "C 10分：服务轮、发射/HBM下界、综合时间、严格阈值及模型局限。",
+        "D 8分：合法屏障与边界谓词、受控实验及至少三类性能指标。"
+      ],
+      "model_answer": "A: A的bank=c，行1轮列32轮；B的bank=(r+c) mod32，行列均1轮；C的bank=c XOR r（0≤r,c<32），固定任一坐标均为排列，行列1轮；XOR同一r两次还原c。B: A/C分配4096B，B原始4224B，向上对齐4352B；常驻Block分别8、7、8，Warp32、28、32，Occupancy 50%、43.75%、50%，每调度器8、7、8个Warp，IPC 4、3.5、4。C: Shared服务轮A=128×33=4224，B/C=256；HBM=128周期；发射A=280，B=320，C=(1120+96)/4=304；综合A=4224、B=320、C=304周期。C严格优于B需max(256,(1120+X)/4,128)<320，即X<160（非负整数最大159）。下界未计实际发射、等待、流水线冲突等。D: 所有Block线程无条件到达__syncthreads，边界访问用谓词并确保不读未初始化数据；若复用缓冲，消费结束后再同步。固定数据量、Block形状与全局地址；比较三布局，另用动态共享内存使驻留相同或独立扫描驻留量，检查SASS地址指令、Shared wavefront/ideal wavefront、bank conflicts、Occupancy、Eligible Warp、DRAM bytes与kernel time。"
+    }
+  ]
+}
