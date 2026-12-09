@@ -4673,12 +4673,32 @@
         "swizzle",
         "occupancy"
       ]
+    },
+    {
+      "id": "algo-051",
+      "track": "algo",
+      "number": 51,
+      "date": "2026-12-09",
+      "week": 8,
+      "title": "Brent 定理与贪心调度：为什么空闲轮次受关键路径限制",
+      "abstract": "通过剩余 DAG、非满载轮与空闲槽位严格证明 Brent 调度界，理解最优时间与贪心时间的区别。",
+      "file": "lessons/algo-051.md",
+      "minutes": 17,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "parallel-algorithms",
+        "work-span",
+        "Brent",
+        "greedy-scheduling",
+        "DAG"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-09",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "algo-051",
     "opt-051",
     "ai-051"
   ],
