@@ -4805,12 +4805,32 @@
         "complexity",
         "KKT"
       ]
+    },
+    {
+      "id": "ai-052",
+      "track": "ai",
+      "number": 52,
+      "date": "2026-12-10",
+      "week": 8,
+      "title": "Actor-Critic：价值网络、Advantage 与双时间尺度",
+      "abstract": "推导 Actor-Critic 的梯度、自举偏差、GAE 误差传播与双时间尺度，解释共享网络和 LLM Agent 的训练实现。",
+      "file": "lessons/ai-052.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "RL",
+        "actor-critic",
+        "advantage",
+        "TD",
+        "GAE",
+        "two-timescale"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-10",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-052"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
