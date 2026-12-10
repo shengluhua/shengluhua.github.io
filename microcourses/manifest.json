@@ -4783,12 +4783,33 @@
         "Brent",
         "Blelloch"
       ]
+    },
+    {
+      "id": "opt-052",
+      "track": "opt",
+      "number": 52,
+      "date": "2026-12-10",
+      "week": 8,
+      "title": "Hessian Lipschitz 与负曲率下降：从三阶余项到二阶驻点复杂度",
+      "abstract": "证明三阶 Taylor 余项，构造有保证的负曲率步，分析一阶与二阶混合更新复杂度、近似特征值证书及约束临界锥。",
+      "file": "lessons/opt-052.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "|",
+      "tags": [
+        "nonconvex",
+        "Hessian-Lipschitz",
+        "negative-curvature",
+        "second-order-stationarity",
+        "complexity",
+        "KKT"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-10",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "opt-052",
     "ai-052"
   ],
   "orphanQuizzes": []
