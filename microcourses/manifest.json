@@ -4738,10 +4738,37 @@
         "RLOO",
         "GRPO"
       ]
+    },
+    {
+      "id": "arch-052",
+      "track": "arch",
+      "number": 52,
+      "date": "2026-12-10",
+      "week": 8,
+      "title": "Register Tiling与GEMM：从线程级复用到寄存器压力",
+      "abstract": "从线程级外积推导寄存器复用、分层GEMM流量、微块形状与资源驻留，构建多层性能下界并讨论同步。",
+      "file": "lessons/arch-052.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "GPU",
+        "CUDA",
+        "GEMM",
+        "register-tiling",
+        "arithmetic-intensity",
+        "occupancy",
+        "roofline"
+      ]
     }
   ],
-  "indexVerifiedOn": "2026-12-09",
+  "indexVerifiedOn": "2026-12-10",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [],
+  "missingLessons": [
+    "algo-052",
+    "opt-052",
+    "ai-052"
+  ],
   "orphanQuizzes": []
 }
