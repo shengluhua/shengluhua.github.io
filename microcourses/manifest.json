@@ -4761,12 +4761,33 @@
         "occupancy",
         "roofline"
       ]
+    },
+    {
+      "id": "algo-052",
+      "track": "algo",
+      "number": 52,
+      "date": "2026-12-10",
+      "week": 8,
+      "title": "并行 Prefix Scan：如何同时计算全部前缀？",
+      "abstract": "从 Hillis–Steele 到 work-efficient Blelloch Scan，证明两阶段树形不变量并用 Brent 定理分析有限处理器时间。",
+      "file": "lessons/algo-052.md",
+      "minutes": 17,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "parallel",
+        "scan",
+        "prefix-sum",
+        "work-span",
+        "Brent",
+        "Blelloch"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-10",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "algo-052",
     "opt-052",
     "ai-052"
   ],
