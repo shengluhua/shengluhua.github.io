@@ -4894,12 +4894,32 @@
         "complexity",
         "KKT"
       ]
+    },
+    {
+      "id": "ai-053",
+      "track": "ai",
+      "number": 53,
+      "date": "2026-12-11",
+      "week": 8,
+      "title": "Importance Sampling：Off-policy 与分布校正",
+      "abstract": "从概率测度变换推导完整轨迹与逐决策重要性采样、策略梯度校正、状态分布偏差、权重方差与 ESS，并连接 PPO 和异步 Agent 训练。",
+      "file": "lessons/ai-053.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "RL",
+        "off-policy",
+        "importance-sampling",
+        "policy-gradient",
+        "ESS",
+        "PPO"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-11",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-053"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
