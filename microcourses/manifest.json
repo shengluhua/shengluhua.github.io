@@ -4827,10 +4827,37 @@
         "GAE",
         "two-timescale"
       ]
+    },
+    {
+      "id": "arch-053",
+      "track": "arch",
+      "number": 53,
+      "date": "2026-12-11",
+      "week": 8,
+      "title": "异步数据搬运与Software Pipelining：cp.async、双缓冲和多阶段流水线",
+      "abstract": "区分复制延迟和启动间隔，推导有限循环缓冲的精确稳态吞吐与有限批次递推，理解cp.async完成语义及资源约束。",
+      "file": "lessons/arch-053.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "GPU",
+        "CUDA",
+        "cp.async",
+        "TMA",
+        "software-pipelining",
+        "double-buffering",
+        "occupancy"
+      ]
     }
   ],
-  "indexVerifiedOn": "2026-12-10",
+  "indexVerifiedOn": "2026-12-11",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [],
+  "missingLessons": [
+    "algo-053",
+    "opt-053",
+    "ai-053"
+  ],
   "orphanQuizzes": []
 }
