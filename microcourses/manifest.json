@@ -4939,12 +4939,32 @@
         "Roofline",
         "split-KV"
       ]
+    },
+    {
+      "id": "algo-054",
+      "track": "algo",
+      "number": 54,
+      "date": "2026-12-12",
+      "week": 8,
+      "title": "Pointer Jumping、链表排名与树上距离",
+      "abstract": "同步指针倍增、带权路径不变量、Brent 时间界及随机独立集收缩。",
+      "file": "lessons/algo-054.md",
+      "minutes": 17,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "|",
+      "tags": [
+        "parallel",
+        "pointer-jumping",
+        "list-ranking",
+        "work-span",
+        "randomized-contraction"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-12",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "algo-054",
     "opt-054",
     "ai-054"
   ],
