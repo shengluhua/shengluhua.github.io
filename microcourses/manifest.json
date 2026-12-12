@@ -4981,12 +4981,32 @@
         "Hessian",
         "KKT"
       ]
+    },
+    {
+      "id": "ai-054",
+      "track": "ai",
+      "number": 54,
+      "date": "2026-12-12",
+      "week": 8,
+      "title": "TRPO：KL 约束、信赖域与自然梯度",
+      "abstract": "从性能差异引理推导代理误差界、KL 信赖域、Fisher 自然梯度与矩阵自由求解，并讨论 LLM Agent 的系统成本。",
+      "file": "lessons/ai-054.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "RL",
+        "TRPO",
+        "KL",
+        "natural-gradient",
+        "Fisher",
+        "policy-gradient"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-12",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-054"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
