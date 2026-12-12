@@ -4916,10 +4916,37 @@
         "ESS",
         "PPO"
       ]
+    },
+    {
+      "id": "arch-054",
+      "track": "arch",
+      "number": 54,
+      "date": "2026-12-12",
+      "week": 8,
+      "title": "Kernel Fusion与IO-aware算法：从Softmax到FlashAttention",
+      "abstract": "从中间数组物化的成本出发，推导在线Softmax、可结合的Attention状态及分块IO复杂度，理解FlashAttention和split-KV的资源与同步边界。",
+      "file": "lessons/arch-054.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "GPU",
+        "kernel-fusion",
+        "FlashAttention",
+        "online-softmax",
+        "IO-complexity",
+        "Roofline",
+        "split-KV"
+      ]
     }
   ],
-  "indexVerifiedOn": "2026-12-11",
+  "indexVerifiedOn": "2026-12-12",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [],
+  "missingLessons": [
+    "algo-054",
+    "opt-054",
+    "ai-054"
+  ],
   "orphanQuizzes": []
 }
