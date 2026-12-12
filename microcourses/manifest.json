@@ -4960,12 +4960,32 @@
         "work-span",
         "randomized-contraction"
       ]
+    },
+    {
+      "id": "opt-054",
+      "track": "opt",
+      "number": 54,
+      "date": "2026-12-12",
+      "week": 8,
+      "title": "三次正则化 Newton：移位系统与二阶驻点复杂度",
+      "abstract": "从 Hessian Lipschitz 构造三次上界，证明子问题全局最优性条件、下降界及 O(ε^(-3/2)) 二阶驻点复杂度。",
+      "file": "lessons/opt-054.md",
+      "minutes": 17,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "|",
+      "tags": [
+        "nonconvex",
+        "cubic-regularization",
+        "Newton",
+        "Hessian",
+        "KKT"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-12",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "opt-054",
     "ai-054"
   ],
   "orphanQuizzes": []
