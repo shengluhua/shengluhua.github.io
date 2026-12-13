@@ -5049,12 +5049,32 @@
         "granularity",
         "brent"
       ]
+    },
+    {
+      "id": "opt-055",
+      "track": "opt",
+      "number": 55,
+      "date": "2026-12-13",
+      "week": 8,
+      "title": "PL 条件：不需要凸性的全局线性收敛",
+      "abstract": "推导 PL 与 GD 线性收敛，构造全局光滑非凸 PL 例子，分析秩亏最小二乘、残差 Jacobian 和约束广义 PL。",
+      "file": "lessons/opt-055.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "|",
+      "tags": [
+        "nonconvex",
+        "PL",
+        "gradient-descent",
+        "least-squares",
+        "KKT"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-13",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "opt-055",
     "ai-055"
   ],
   "orphanQuizzes": []
