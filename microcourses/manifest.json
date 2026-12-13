@@ -5070,12 +5070,32 @@
         "least-squares",
         "KKT"
       ]
+    },
+    {
+      "id": "ai-055",
+      "track": "ai",
+      "number": 55,
+      "date": "2026-12-13",
+      "week": 8,
+      "title": "PPO：概率比率、Clipping 与 GAE",
+      "abstract": "推导 PPO-Clip 的分段目标和梯度，证明裁剪不是硬信赖域，并解释 GAE、多轮数据复用及 LLM Agent 的训练系统。",
+      "file": "lessons/ai-055.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "RL",
+        "PPO",
+        "clipping",
+        "GAE",
+        "policy-gradient",
+        "RLHF"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-13",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-055"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
