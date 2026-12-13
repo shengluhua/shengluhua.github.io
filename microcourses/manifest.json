@@ -5003,10 +5003,38 @@
         "Fisher",
         "policy-gradient"
       ]
+    },
+    {
+      "id": "arch-055",
+      "track": "arch",
+      "number": 55,
+      "date": "2026-12-13",
+      "week": 8,
+      "title": "GPU Reduction与不规则访存优化：从稀疏Gather/Scatter到负载均衡",
+      "abstract": "以CSR SpMV为例，建立不规则Gather的Sector期望模型、行级与非零元级负载模型、分段归约和分区片段数上界，联合分析数据局部性、负载均衡及同步。",
+      "file": "lessons/arch-055.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "GPU",
+        "SpMV",
+        "CSR",
+        "gather",
+        "scatter",
+        "segmented-reduction",
+        "load-balance",
+        "merge-path"
+      ]
     }
   ],
-  "indexVerifiedOn": "2026-12-12",
+  "indexVerifiedOn": "2026-12-13",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [],
+  "missingLessons": [
+    "algo-055",
+    "opt-055",
+    "ai-055"
+  ],
   "orphanQuizzes": []
 }
