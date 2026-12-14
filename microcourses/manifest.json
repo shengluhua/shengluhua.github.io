@@ -5092,10 +5092,39 @@
         "policy-gradient",
         "RLHF"
       ]
+    },
+    {
+      "id": "arch-056",
+      "track": "arch",
+      "number": 56,
+      "date": "2026-12-14",
+      "week": 8,
+      "title": "第8周复盘与第二次阶段考核：从内存一致性到GPU数据移动的统一性能模型",
+      "abstract": "综合第5至8周内存模型、DRAM/HBM、SIMT与GPU Kernel优化，使用统一资源下界和同步证明分析跨层瓶颈。",
+      "file": "lessons/arch-056.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "TSO",
+        "coherence",
+        "HBM",
+        "MLP",
+        "GPU",
+        "roofline",
+        "tiling",
+        "pipeline",
+        "phase-exam"
+      ]
     }
   ],
-  "indexVerifiedOn": "2026-12-13",
+  "indexVerifiedOn": "2026-12-14",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [],
+  "missingLessons": [
+    "algo-056",
+    "opt-056",
+    "ai-056"
+  ],
   "orphanQuizzes": []
 }
