@@ -5169,12 +5169,32 @@
         "KKT",
         "review"
       ]
+    },
+    {
+      "id": "ai-056",
+      "track": "ai",
+      "number": 56,
+      "date": "2026-12-14",
+      "week": 8,
+      "title": "第八周综合复盘与第二次阶段考核：生成、推理与强化学习的统一概率视角",
+      "abstract": "综合复盘第5–8周的推理系统、生成模型、强化学习价值估计和策略优化，并以两步Agent算例统一概率与系统视角。",
+      "file": "lessons/ai-056.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "mermaid",
+      "tags": [
+        "review",
+        "assessment",
+        "inference",
+        "diffusion",
+        "RL",
+        "PPO"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-14",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
-  "missingLessons": [
-    "ai-056"
-  ],
+  "missingLessons": [],
   "orphanQuizzes": []
 }
