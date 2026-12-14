@@ -5141,12 +5141,39 @@
         "brent",
         "assessment"
       ]
+    },
+    {
+      "id": "opt-056",
+      "track": "opt",
+      "number": 56,
+      "date": "2026-12-14",
+      "week": 8,
+      "title": "第八周复盘与第二阶段测验：从 KKT 到非凸收敛复杂度",
+      "abstract": "复盘第5–8周：分裂算法、Newton与信赖域、随机优化、非凸驻点与PL；通过四级阶段测验串联模型、误差和收敛证明。",
+      "file": "lessons/opt-056.md",
+      "minutes": 16,
+      "kind": "full",
+      "quiz": true,
+      "diagram": "flowchart TD; A[问题结构] --> B[局部模型]; B --> C[充分下降或势函数]; C --> D[误差递推]; D --> E[驻点或全局最优保证]; A --> F[KKT与临界锥]; F --> E",
+      "tags": [
+        "ADMM",
+        "PDHG",
+        "Newton",
+        "BFGS",
+        "SGD",
+        "SVRG",
+        "SARAH",
+        "PGD",
+        "cubic",
+        "PL",
+        "KKT",
+        "review"
+      ]
     }
   ],
   "indexVerifiedOn": "2026-12-14",
   "indexDescription": "自动索引现有 Markdown；kind=review 为复习稿，缺失课稿不计入归档。",
   "missingLessons": [
-    "opt-056",
     "ai-056"
   ],
   "orphanQuizzes": []
